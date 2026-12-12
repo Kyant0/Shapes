@@ -13,12 +13,16 @@ kotlin {
 
 android {
     namespace = "com.kyant.shapes.app"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
         targetSdk = 37
-        minSdk = 23
+        minSdk = 24
 
         applicationId = "com.kyant.shapes.app"
         versionName = "1.0.0"
@@ -32,14 +36,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-    }
-}
-
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.addAll(
-            "-Xlambdas=class",
-        )
     }
 }
 
